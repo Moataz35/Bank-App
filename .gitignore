@@ -1,4 +1,6 @@
 *.bkp
+try/
+.vscode/
 
 # gitignore C++ template
 # Prerequisites
