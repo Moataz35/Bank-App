@@ -1,20 +1,26 @@
 #include "CustomerAccount.h"
 #include <format>
 #include <string>
+#include <iostream>
 
 CustomerAccount::CustomerAccount() : balance(0) {}
 
-CustomerAccount::CustomerAccount(const std::string& _username, const std::string& _password) : Account(_username, _password) {}
+CustomerAccount::CustomerAccount(const std::string& _username, const std::string& _password) 
+: Account(_username, _password), balance(0) {}
 
 std::string CustomerAccount::getFormatedDetails() const {
 
     std::string _username = getUsername();
     std::string formated = 
+        std::format("{:-<40}\n", "")
+        +
         std::format("{:<20}{:<20}\n", "Username", "Balance")
         +
         std::format("{:-<40}\n", "")
         +
         std::format("{:<20}{:<20}\n", _username, balance)
+        +
+        std::format("{:-<40}\n", "")
     ;
     return formated;
 }
@@ -43,27 +49,15 @@ void CustomerAccount::withdraw(float amount) {
     balance -= amount;
 }
 
-bool CustomerAccount::operator==(const CustomerAccount& other) {
-
-    return Account::operator==(other);
+std::ostream& operator<<(std::ostream& os, const CustomerAccount &account) {
+    os << account.username << ' ' << account.password << ' ' << account.balance;
+    return os;
 }
 
-bool CustomerAccount::operator>(const CustomerAccount &other) {
-    
-    return Account::operator>(other);
+std::istream& operator>>(std::istream& is, CustomerAccount &account) {
+    is >> account.username;
+    is >> account.password;
+    is >> account.balance;
+    return is;
 }
 
-bool CustomerAccount::operator>=(const CustomerAccount &other) {
-    
-    return Account::operator>=(other);
-}
-
-bool CustomerAccount::operator<(const CustomerAccount &other) {
-    
-    return Account::operator<(other);
-}
-
-bool CustomerAccount::operator<=(const CustomerAccount &other) {
-    
-    return Account::operator<=(other);
-}

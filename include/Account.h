@@ -4,9 +4,9 @@
 class Account {
 protected:
     static const int usernameMaxSize = 20;
-    static const int passwordMaxSize = 8;
-    char username[usernameMaxSize];
-    char password[passwordMaxSize];
+    static const int passwordLength = 8;
+    std::string username;
+    std::string password;
 public:
     Account();
 
@@ -18,12 +18,13 @@ public:
     // Get the username of the account
     std::string getUsername() const;
 
+    static int getUsernameMaxSize();
+
+    static int getPasswordLength();
+
     // Check if the given password is equal to the real password
-    bool isCorrectPassword(std::string _password);
+    bool isCorrectPassword(const std::string& _password);
   
     bool operator==(const Account& other);
-    bool operator>(const Account& other);
-    bool operator>=(const Account& other);
-    bool operator<(const Account& other);
-    bool operator<=(const Account& other);
+    
 };

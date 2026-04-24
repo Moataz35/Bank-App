@@ -2,7 +2,7 @@
 #include "Account.h"
 #include <string>
 
-class CustomerAccount : Account {
+class CustomerAccount : public Account {
 private:
     float balance;
 public:
@@ -22,9 +22,6 @@ public:
     // Take amount of money from the customer balance
     void withdraw(float amount);
 
-    bool operator==(const CustomerAccount& other);
-    bool operator>(const CustomerAccount& other);
-    bool operator>=(const CustomerAccount& other);
-    bool operator<(const CustomerAccount& other);
-    bool operator<=(const CustomerAccount& other);
+    friend std::ostream& operator<<(std::ostream& os, const CustomerAccount &account);
+    friend std::istream& operator>>(std::istream& is, CustomerAccount &account);
 };
