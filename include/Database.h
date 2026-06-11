@@ -96,19 +96,14 @@ bool Database<T>::isFound(const T &s) {
 
 template <typename T>
 T Database<T>::getWithKey(const std::string &key) {
-    std::ifstream file(filePath);
-
-    int lineIndex = 0;
-    std::string line;
-    while (std::getline(file, line)) {
-        if (stringer::isIn(line, key)) {
-            file.close();
-            return data[lineIndex];
+    
+    for (auto& element : data) {
+        std::string username = element.getUsername();
+        if (username == key) {
+            return element;
         }
-        lineIndex++;
     }
 
-    file.close();
     throw std::runtime_error("Database::getWithKey(): The Key was not found.");
 }
 

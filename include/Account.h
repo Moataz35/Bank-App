@@ -26,5 +26,12 @@ public:
     bool isCorrectPassword(const std::string& _password);
   
     bool operator==(const Account& other);
+
+    bool operator<(const Account& other);
+
+    bool operator<=(const Account& other);
+
+    friend std::ostream& operator<<(std::ostream& os, const Account& account);
     
+    friend std::istream& operator>>(std::istream& is, Account& account);
 };

@@ -1,5 +1,7 @@
 #include "Account.h"
 #include <string>
+#include <algorithm>
+#include <iostream>
 
 Account::Account() {}
 
@@ -53,3 +55,27 @@ bool Account::operator==(const Account& other) {
     return true;
 }
 
+bool Account::operator<(const Account &other) {
+
+    bool isBefore = std::ranges::lexicographical_compare(username, other.username);
+    return isBefore;
+}
+
+bool Account::operator<=(const Account &other) {
+
+    bool isBefore = std::ranges::lexicographical_compare(username, other.username);
+    bool isEqual = std::ranges::equal(username, other.username);
+    return isBefore || isEqual;
+}
+
+std::ostream &operator<<(std::ostream &os, const Account &account) {
+
+    os << account.username << ' ' << account.password;
+    return os;
+}
+
+std::istream &operator>>(std::istream &is, Account &account) {
+
+    is >> account.username >> account.password;
+    return is;
+}

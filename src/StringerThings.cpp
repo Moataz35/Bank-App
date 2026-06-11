@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <stdexcept>
 #include <iostream>
+#include <vector>
 
 namespace stringer {
 
@@ -100,6 +101,24 @@ namespace stringer {
         }
 
         return false;
+    }
+
+    std::vector<std::string> separateString(const std::string& str, const char& separator) {
+        std::vector<std::string> result;
+        std::string temp;
+        for (int i = 0; i < str.size(); i++) {
+            if (str[i] != separator) {
+                    temp.push_back(str[i]);
+            }
+
+            if (str[i] == separator || i == str.size() - 1) {
+                if (!temp.empty()) {
+                    result.push_back(temp);
+                    temp.clear();
+                }
+            }
+        }
+        return result;
     }
 
 }
