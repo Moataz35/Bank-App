@@ -19,7 +19,7 @@ CustomerAccount BankSystem::getCustomerAccount(const std::string& username) {
 
     CustomerAccount account;
     try {
-        account = customerAccounts.getWithKey(username);
+        account = customerAccounts.getAccount(username);
     } 
     catch (std::runtime_error& e) {
         std::cout << e.what() << std::endl;
@@ -30,22 +30,22 @@ CustomerAccount BankSystem::getCustomerAccount(const std::string& username) {
 }
 
 void BankSystem::AddCustomerAccount(const CustomerAccount &account) {
-    customerAccounts.addElement(account);
+    customerAccounts.addAccount(account);
 }
 
 void BankSystem::deleteCustomerAccount(const CustomerAccount &account) {
-    customerAccounts.deleteElement(account);
+    customerAccounts.deleteAccount(account);
 }
 
 void BankSystem::updateAccount(const CustomerAccount &oldAccount, const CustomerAccount &newAccount) {
-    customerAccounts.replaceElement(oldAccount, newAccount);
+    customerAccounts.replaceAccount(oldAccount, newAccount);
 }
 
 bool BankSystem::isCustomerExist(const std::string &username) {
 
     CustomerAccount account;
     try {
-        account = customerAccounts.getWithKey(username);
+        account = customerAccounts.getAccount(username);
     }
     catch (std::runtime_error& e) {
 #ifdef MYDEBUG

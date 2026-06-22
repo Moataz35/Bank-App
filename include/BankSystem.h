@@ -1,16 +1,16 @@
 #pragma once
 #include "CustomerAccount.h"
-#include "Database.h"
+#include "AccountRepository.h"
 #include <filesystem>
 #include <string>
 namespace fs = std::filesystem;
 
 class BankSystem {
 private:
-    Database<CustomerAccount> customerAccounts;
+    AccountRepository<CustomerAccount> customerAccounts;
 public:
     BankSystem();
-    // Get a specific customer account from the database
+    // Get a specific customer account from the AccountRepository
     CustomerAccount getCustomerAccount(const std::string& username);
     void AddCustomerAccount(const CustomerAccount& account);
     void deleteCustomerAccount(const CustomerAccount& account);

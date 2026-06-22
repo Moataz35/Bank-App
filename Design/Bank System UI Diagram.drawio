@@ -127,14 +127,14 @@
     </mxGraphModel>
   </diagram>
   <diagram id="-3ejYh1bWpeJALBlCn2X" name="UML Diagram">
-    <mxGraphModel dx="2932" dy="3224" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+    <mxGraphModel dx="2988" dy="3224" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="FKParS92WPZVRQj1Uf0g-1" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=20;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#2E5EAF;strokeColor=#006EAF;fontColor=#ffffff;" value="&lt;font face=&quot;Verdana&quot;&gt;BankSystem&lt;/font&gt;" vertex="1">
           <mxGeometry height="209" width="383" x="1075" y="637" as="geometry" />
         </mxCell>
-        <mxCell id="FKParS92WPZVRQj1Uf0g-2" parent="FKParS92WPZVRQj1Uf0g-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="- customerAccounts: Database&amp;lt;CustomerAccounts&amp;gt;" vertex="1">
+        <mxCell id="FKParS92WPZVRQj1Uf0g-2" parent="FKParS92WPZVRQj1Uf0g-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="- customerAccounts: AccountRepository&amp;lt;CustomerAccounts&amp;gt;" vertex="1">
           <mxGeometry height="26" width="383" y="20" as="geometry" />
         </mxCell>
         <mxCell id="FKParS92WPZVRQj1Uf0g-3" parent="FKParS92WPZVRQj1Uf0g-1" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
@@ -342,31 +342,31 @@
         <mxCell id="zHPJPxKhi7oRSdeQNK8U-2" edge="1" parent="1" source="FKParS92WPZVRQj1Uf0g-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="FKParS92WPZVRQj1Uf0g-22">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=20;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#2E5EAF;strokeColor=#006EAF;fontColor=#ffffff;" value="&lt;font face=&quot;Verdana&quot;&gt;Database&amp;lt;T&amp;gt;&lt;/font&gt;" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-19" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=20;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#2E5EAF;strokeColor=#006EAF;fontColor=#ffffff;" value="&lt;font face=&quot;Verdana&quot;&gt;AccountRepository&amp;lt;AnyAccount&amp;gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="235" width="314" x="1769" y="733" as="geometry" />
         </mxCell>
         <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-20" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="- filePath: path" vertex="1">
           <mxGeometry height="26" width="314" y="20" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-21" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="- data: vector&amp;lt;T&amp;gt;" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-21" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="- fileData: map&amp;lt;string, AnyAccount&amp;gt;" vertex="1">
           <mxGeometry height="26" width="314" y="46" as="geometry" />
         </mxCell>
         <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-24" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
           <mxGeometry height="18" width="314" y="72" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-26" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ addElement(element): void" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-26" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ addAccount(account&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;): void&lt;/span&gt;" vertex="1">
           <mxGeometry height="29" width="314" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-27" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ deleteElement(element): void" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-27" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ deleteAccount(account): void" vertex="1">
           <mxGeometry height="29" width="314" y="119" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-28" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ replaceElement(oldElement, newElement): void" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-28" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ replaceAccount(oldAccount, newAccount): void" vertex="1">
           <mxGeometry height="29" width="314" y="148" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-29" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ isFound(element): bool" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-29" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ isFound(account&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;): bool&lt;/span&gt;" vertex="1">
           <mxGeometry height="29" width="314" y="177" as="geometry" />
         </mxCell>
-        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-30" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ getWithKey(key): T" vertex="1">
+        <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-30" parent="tZ4GY6K-v7ZO_9AM7K4d-19" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontFamily=Verdana;" value="+ getAccount(username) : AnyAccount" vertex="1">
           <mxGeometry height="29" width="314" y="206" as="geometry" />
         </mxCell>
         <mxCell id="tZ4GY6K-v7ZO_9AM7K4d-33" edge="1" parent="1" source="FKParS92WPZVRQj1Uf0g-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;endArrow=diamond;endFill=1;" target="tZ4GY6K-v7ZO_9AM7K4d-27">

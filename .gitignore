@@ -1,6 +1,7 @@
 *.bkp
 try/
 .vscode/
+AccountRepository/
 
 # gitignore C++ template
 # Prerequisites
