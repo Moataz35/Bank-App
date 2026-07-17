@@ -2,6 +2,7 @@
 #include "BankSystem.h"
 #include "CustomerAccount.h"
 #include "FileEditor.h"
+#include "picosha2.h"
 #include <filesystem>
 #include <string>
 #include <iostream>
@@ -32,7 +33,10 @@ bool BankSystem::createCustomerAccount(const std::string& username, const std::s
         return false;
     }
 
-    CustomerAccount account(username, password);
+    std::string hasedPassword;
+    picosha2::hash256_hex_string(password, hasedPassword);
+
+    CustomerAccount account(username, hasedPassword);
     customerAccounts.addAccount(account);
     return true;
 }
@@ -49,7 +53,10 @@ bool BankSystem::loginCustomer(const std::string &username, const std::string &p
 
     CustomerAccount& account = customerAccounts.getAccount(username);
 
-    bool isThePassword = account.isCorrectPassword(password);
+    std::string hasedPassword;
+    picosha2::hash256_hex_string(password, hasedPassword);
+    
+    bool isThePassword = account.isCorrectPassword(hasedPassword);
     
     return isThePassword;
 }
