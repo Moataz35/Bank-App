@@ -1,12 +1,9 @@
 #pragma once
 
 #include "FileEditor.h"
-#include "StringerThings.h"
-#include <iostream>
 #include <filesystem>
 #include <fstream>
 #include <string>
-#include <vector>
 #include <map>
 #include <concepts>
 #include <type_traits>
@@ -29,9 +26,10 @@ public:
     ~AccountRepository();
     void addAccount(const AnyAccount &account);
     void deleteAccount(const AnyAccount &account);
-    void replaceAccount(const AnyAccount &oldAccount, const AnyAccount &newAccount);
+    bool deleteAccount(const std::string& username);
     bool isFound(const AnyAccount &account);
-    AnyAccount getAccount(const std::string& username);
+    bool isFound(const std::string& username);
+    AnyAccount& getAccount(const std::string& username);
 private:
     void getDataFromAccountRepository();
     void refreshAccountRepository();
@@ -51,8 +49,6 @@ AccountRepository<AnyAccount>::AccountRepository() {
         myfile::createFile(filePath);
     }
 
-    //std::cout << filePath << std::endl;
-
     getDataFromAccountRepository();
 }
 
@@ -69,7 +65,7 @@ void AccountRepository<AnyAccount>::addAccount(const AnyAccount &account) {
 }
 
 
-// O(n)
+// O(log(n))
 template<AllowedTypes AnyAccount>
 void AccountRepository<AnyAccount>::deleteAccount(const AnyAccount &account) {
     fileData.erase(account.getUsername());
@@ -77,11 +73,14 @@ void AccountRepository<AnyAccount>::deleteAccount(const AnyAccount &account) {
 
 // O(log(n))
 template<AllowedTypes AnyAccount>
-void AccountRepository<AnyAccount>::replaceAccount(const AnyAccount &oldAccount, const AnyAccount &newAccount) {
-    fileData.erase(oldAccount.getUsername());
-    fileData.insert({newAccount.getUsername(), newAccount});
+bool AccountRepository<AnyAccount>::deleteAccount(const std::string& username) {
+    auto it = fileData.find(username);
+    if (it == fileData.end()) {
+        return false;
+    }
+    fileData.erase(it);
+    return true;
 }
-
 
 template<AllowedTypes AnyAccount>
 bool AccountRepository<AnyAccount>::isFound(const AnyAccount &account) {
@@ -91,7 +90,13 @@ bool AccountRepository<AnyAccount>::isFound(const AnyAccount &account) {
 }
 
 template<AllowedTypes AnyAccount>
-AnyAccount AccountRepository<AnyAccount>::getAccount(const std::string &username) {
+bool AccountRepository<AnyAccount>::isFound(const std::string& username) {
+    bool found = fileData.find(username) != fileData.end();
+    return found;
+}
+
+template<AllowedTypes AnyAccount>
+AnyAccount& AccountRepository<AnyAccount>::getAccount(const std::string &username) {
     
     if (fileData.find(username) != fileData.end()) {
         return fileData[username];
@@ -105,7 +110,6 @@ void AccountRepository<AnyAccount>::getDataFromAccountRepository() {
     std::ifstream file(filePath);
 
     if (!file.is_open()) {
-        std::cout << "AccountRepository::getDataFromAccountRepository(): Failed to open the file";
         return;
     }
 
@@ -123,7 +127,6 @@ void AccountRepository<AnyAccount>::refreshAccountRepository() {
     std::ofstream file(filePath);
 
     if (!file.is_open()) {
-        std::cout << "AccountRepository::refreshAccountRepository(): Failed to open the file";
         return;
     }
 

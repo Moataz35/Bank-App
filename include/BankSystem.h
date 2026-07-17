@@ -10,10 +10,11 @@ private:
     AccountRepository<CustomerAccount> customerAccounts;
 public:
     BankSystem();
-    // Get a specific customer account from the AccountRepository
-    CustomerAccount getCustomerAccount(const std::string& username);
-    void AddCustomerAccount(const CustomerAccount& account);
-    void deleteCustomerAccount(const CustomerAccount& account);
-    void updateAccount(const CustomerAccount& oldAccount, const CustomerAccount& newAccount);
     bool isCustomerExist(const std::string& username);
+    bool createCustomerAccount(const std::string& username, const std::string& password);
+    bool deleteCustomerAccount(const std::string& username);
+    bool loginCustomer(const std::string& username, const std::string& password);
+    bool deposit(const std::string& username, float amount);
+    bool withdraw(const std::string& username, float amount);
+    std::string getCustomerInfo(const std::string& username);
 };

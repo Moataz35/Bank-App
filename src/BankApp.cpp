@@ -6,11 +6,6 @@
 
 BankApp::BankApp() {
     initializeUI();
-    logged = false;
-}
-
-BankApp::~BankApp() {
-    
 }
 
 void BankApp::run() {
@@ -19,95 +14,67 @@ void BankApp::run() {
 
 bool BankApp::login(conststr username, conststr password) {
     
-    CustomerAccount account;
-    try {
-        account = system.getCustomerAccount(username);
-    }
-    catch (std::runtime_error& e) {
-        std::cout << e.what() << std::endl;
+    if (!system.isCustomerExist(username)) {
         userInterface.showMessage("User doesn't exist!");
         return false;
     }
 
-    if (!account.isCorrectPassword(password)) {
-        userInterface.showMessage("Incorrect password!");
+    bool isLogged = system.loginCustomer(username, password);
+
+    if (!isLogged) {
+        userInterface.showMessage("Wrong Password!");
         return false;
     }
-    userAccount = account;
-    logged = true;
 
+    currentUsername = username;
     return true;
 }
 
 bool BankApp::signUp(conststr username, conststr password) {
+    bool successSignUp = system.createCustomerAccount(username, password);
 
-    const int usernameMaxSize = Account::getUsernameMaxSize();
-    const int passwordLength = Account::getPasswordLength();
-
-    if (username.size() > usernameMaxSize) {
-        conststr message = std::format("Your username exceeded the max allowed size of {}", usernameMaxSize);
-        userInterface.showMessage(message);
+    if (!successSignUp) {
         return false;
     }
 
-    if (system.isCustomerExist(username)) {
-        userInterface.showMessage("This username already exists. Choose another one.");
-        return false;
-    }
-
-    if (password.size() != passwordLength) {
-        conststr message = std::format("Password must be {} characters length", passwordLength);
-        userInterface.showMessage(message);
-        return false;
-    }
-
-    userAccount = CustomerAccount(username, password);
-    system.AddCustomerAccount(userAccount);
-    logged = true;
-    return true;
+    currentUsername = username;
+    return successSignUp;
 }
 
 void BankApp::deposit(float amount) {
 
-    if (amount > 0) {
-        CustomerAccount oldAccount = userAccount;
-        userAccount.deposit(amount);
-        system.updateAccount(oldAccount, userAccount);
-    }
+    system.deposit(currentUsername, amount);  
+
 }
 
 bool BankApp::withdraw(float amount) {
 
-    float userBalance = userAccount.getBalance();
+    bool successWidthdraw = system.withdraw(currentUsername, amount);
 
-    if (amount > userBalance) {
-        std::string message = std::format("There is no enough money in this account. The current balance {}", userBalance);
+    if (!successWidthdraw) {
+        std::string message = std::format("There is no enough money in this account.");
         userInterface.showMessage(message);
         return false;
     }
 
-    CustomerAccount oldAccount = userAccount;
-    userAccount.withdraw(amount);
-    system.updateAccount(oldAccount, userAccount);
-    
     return true;
 }
 
 std::string BankApp::getAccountDetails() {
 
-    std::string details = userAccount.getFormatedDetails();
+    std::string details = system.getCustomerInfo(currentUsername);
     return details;
 }
 
 void BankApp::logOut() {
     
-    logged = false;
+    currentUsername.clear();
 }
 
 void BankApp::deleteAccount() {
     
-    system.deleteCustomerAccount(userAccount);
-    logged = false;
+    system.deleteCustomerAccount(currentUsername);
+    currentUsername.clear();
 }
 
 void BankApp::initializeUI() {

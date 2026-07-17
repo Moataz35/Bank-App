@@ -8,12 +8,9 @@ class BankApp {
 private:
     BankSystem system;
     BankAppUI userInterface;
-    CustomerAccount userAccount;
-    bool logged;
+    std::string currentUsername;
 public:
     BankApp();
-
-    ~BankApp();
 
     void run();
 
